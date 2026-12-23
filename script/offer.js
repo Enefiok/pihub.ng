@@ -278,7 +278,7 @@ function renderSpacePlans(plans) {
       const nameDisplay = p.name.charAt(0) + p.name.slice(1).toLowerCase();
 
       return `
-        <div class="planCard${wideClass}${popularClass} scroll-reveal" data-plan="${p.name}" data-plan-id="${p.id}" style="opacity:0; animation: anim-fade-up 0.5s ease forwards ${index * 0.1}s;">
+        <div class="planCard${wideClass}${popularClass} scroll-reveal" data-plan="${p.name}" data-plan-id="${p.id}" style="opacity:0; animation: animFadeUp 0.5s ease forwards ${index * 0.1}s;">
           <span class="planName">${nameDisplay}</span>
           <span class="planDesc">${p.description || (p.duration_days + ' days access')}</span>
           <span class="planPrice"><p>₦${p.price}</p><p>/${perLabel}</p></span>
