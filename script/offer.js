@@ -250,7 +250,7 @@ function renderSpacePlans(plans) {
     }
 
     container.innerHTML = spacePlans.map((p, index) => {
-      const isPopular = p.name === 'WEEKLY' && space === 'WORKSPACE';
+      const isPopular = p.name === 'WEEKLY';
       const popularClass = isPopular ? ' popular' : '';
       const wideClass = !isBookable ? ' wide' : '';
       
@@ -281,7 +281,7 @@ function renderSpacePlans(plans) {
         <div class="planCard${wideClass}${popularClass} scroll-reveal" data-plan="${p.name}" data-plan-id="${p.id}" style="opacity:0; animation: animFadeUp 0.5s ease forwards ${index * 0.1}s;">
           <span class="planName">${nameDisplay}</span>
           <span class="planDesc">${p.description || (p.duration_days + ' days access')}</span>
-          <span class="planPrice"><p>₦${p.price}</p><p>/${perLabel}</p></span>
+          <span class="planPrice"><p>${formatNaira(p.price)}</p><p>/${perLabel}</p></span>
           ${btnHtml}
           ${featuresHtml}
         </div>
