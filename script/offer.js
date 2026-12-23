@@ -3,7 +3,6 @@
 // ============================================================
 const BASE_API_URL = typeof API_BASE_URL !== 'undefined' ? API_BASE_URL : "http://127.0.0.1:8000"; 
 
-// Course registration endpoints (defined in script/config.js, with a safe fallback)
 const REGISTRATION_ENDPOINTS = (typeof API_ENDPOINTS !== 'undefined') ? API_ENDPOINTS : {
   COURSES: `${BASE_API_URL}/api/courses/`,
   COURSE_REGISTER: `${BASE_API_URL}/api/courses/register/`,
@@ -12,7 +11,7 @@ const REGISTRATION_ENDPOINTS = (typeof API_ENDPOINTS !== 'undefined') ? API_ENDP
 };
 
 // ============================================================
-// SMALL HELPERS (escaping and price formatting)
+// SMALL HELPERS
 // ============================================================
 function escapeHtml(value) {
   return String(value === undefined || value === null ? "" : value)
@@ -23,7 +22,6 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-// Strips HTML tags (e.g. <p>...</p> from the API) and returns plain text
 function stripHtml(html) {
   const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
   return (doc.body.textContent || "").trim();
@@ -43,13 +41,12 @@ function formatNaira(value) {
 }
 
 // ============================================================
-// INJECT DYNAMIC STYLES (Modals, Courses & Scroll Animations)
+// INJECT DYNAMIC STYLES
 // ============================================================
 if (!document.getElementById("dynamic-styles")) {
   const style = document.createElement("style");
   style.id = "dynamic-styles";
   style.textContent = `
-    /* Modal Styles */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.65); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px; }
     .modal-overlay.active { opacity: 1; pointer-events: auto; }
     .modal-content { background: var(--natural-color, #ffffff); padding: 30px; border-radius: var(--radius-lg, 20px); width: 100%; max-width: 520px; position: relative; box-shadow: 0 15px 40px rgba(0,0,0,0.2); transform: translateY(30px) scale(0.95); transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); max-height: 90vh; overflow-y: auto; }
@@ -74,7 +71,6 @@ if (!document.getElementById("dynamic-styles")) {
     .success-title { font-size: 1.5rem; font-weight: 600; color: var(--text-dark, #1a1a1a); margin-bottom: 10px; }
     .success-message { color: #777; font-size: 0.95rem; line-height: 1.6; }
 
-    /* Dynamic Course Card Styles */
     .courseCard .cardPic { width: 100%; height: 200px; background-repeat: no-repeat; background-position: center; background-size: cover; transition: background-image 0.3s ease; }
     .course-title { margin: 20px 18px 0; font-size: 1rem; font-weight: 600; color: var(--text-dark, #1a1a1a); }
     .course-desc { margin: 14px 18px 0; font-size: 0.8rem; line-height: 1.6; color: var(--text-light, #555); }
@@ -84,32 +80,13 @@ if (!document.getElementById("dynamic-styles")) {
     .course-enquiry-btn:hover { background-color: #256e46; transform: translateY(-2px); }
     .courseCard.disabled-course .course-enquiry-btn:hover { transform: none !important; }
 
-    /* Course Contact Choice Popup (WhatsApp / Gmail) - course cards only */
-    .course-contact-choice-content {
-      max-width: 460px;
-      padding: 34px;
-      text-align: center;
-      background: linear-gradient(145deg, #ffffff 0%, #f8f8f8 100%);
-      border: 1px solid rgba(250, 112, 1, 0.12);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
-    }
+    .course-contact-choice-content { max-width: 460px; padding: 34px; text-align: center; background: linear-gradient(145deg, #ffffff 0%, #f8f8f8 100%); border: 1px solid rgba(250, 112, 1, 0.12); box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28); }
     .course-contact-choice-header { margin-bottom: 26px; }
-    .course-contact-choice-icon {
-      width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 18px;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #fa7001, #e26400); color: #fff;
-      font-size: 1.45rem; box-shadow: 0 10px 25px rgba(250, 112, 1, 0.25);
-    }
+    .course-contact-choice-icon { width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #fa7001, #e26400); color: #fff; font-size: 1.45rem; box-shadow: 0 10px 25px rgba(250, 112, 1, 0.25); }
     .course-contact-choice-title { margin: 0 0 8px; color: #151515; font-size: 1.45rem; font-weight: 700; }
     .course-contact-choice-subtitle { margin: 0; color: #777; font-size: 0.9rem; line-height: 1.6; }
     .course-contact-choice-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .course-contact-choice-btn {
-      min-height: 125px; padding: 20px 14px; border: 1px solid #e8e8e8; border-radius: 16px;
-      background: #fff; color: #222; text-decoration: none;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 10px; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      font-family: inherit;
-    }
+    .course-contact-choice-btn { min-height: 125px; padding: 20px 14px; border: 1px solid #e8e8e8; border-radius: 16px; background: #fff; color: #222; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; font-family: inherit; }
     .course-contact-choice-btn:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.10); }
     .course-contact-choice-btn i { font-size: 1.75rem; }
     .course-contact-choice-btn strong { font-size: 0.95rem; font-weight: 700; }
@@ -128,7 +105,6 @@ if (!document.getElementById("dynamic-styles")) {
       .course-contact-choice-btn i { width: 42px; text-align: center; flex-shrink: 0; }
     }
 
-    /* SCROLL-TRIGGERED SEQUENTIAL ANIMATIONS */
     .anim-fade-up { animation: animFadeUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
     .anim-fade-left { animation: animFadeLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
     .anim-fade-right { animation: animFadeRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
@@ -151,13 +127,11 @@ if (!document.getElementById("register-modal-styles")) {
   const regStyle = document.createElement("style");
   regStyle.id = "register-modal-styles";
   regStyle.textContent = `
-    /* Course card: two buttons side by side */
     .course-actions { flex-wrap: wrap; gap: 10px; }
     .course-register-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; background-color: var(--primary-color, #fa7001); color: #fff; border: none; border-radius: 8px; font-family: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color 0.25s ease, transform 0.25s ease; }
     .course-register-btn:hover { background-color: #e06500; transform: translateY(-2px); }
     .course-register-btn:focus-visible { outline: 2px solid var(--bg-black, #111111); outline-offset: 2px; }
 
-    /* Register modal */
     .register-modal-content { max-width: 560px; }
     .register-modal-content [hidden] { display: none !important; }
     .reg-field { display: flex; flex-direction: column; margin: 0 0 16px; border: 0; padding: 0; min-width: 0; }
@@ -181,7 +155,6 @@ if (!document.getElementById("register-modal-styles")) {
     .reg-referral-msg.success { color: #1b8a4b; }
     .reg-referral-msg.error { color: #d32f2f; }
 
-    /* Payment option: pill switch (Pay now | Pay later) */
     .reg-pay-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #f0f0f0; border-radius: 12px; }
     .reg-pay-seg { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 42px; margin: 0; border-radius: 9px; font-size: 0.88rem; font-weight: 600; color: #6b6b6b; cursor: pointer; user-select: none; transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
     .reg-pay-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
@@ -196,7 +169,6 @@ if (!document.getElementById("register-modal-styles")) {
     .reg-pay-info { margin: 12px 2px 0; font-size: 0.8rem; line-height: 1.5; color: #777777; transition: color 0.2s ease; }
     .reg-pay-info.notice { color: #b45a00; }
 
-    /* Fee summary: light card, hidden when empty (no "Contact for pricing" bar) */
     .reg-summary { background: #fafafa; border: 1px solid #eeeeee; color: var(--text-dark, #1a1a1a); border-radius: 10px; padding: 12px 16px; margin: 4px 0 16px; }
     .reg-summary:empty { display: none; }
     .reg-summary-row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.82rem; padding: 3px 0; color: #666666; }
@@ -229,29 +201,97 @@ if (!document.getElementById("register-modal-styles")) {
 // ============================================================
 let workspacePlansMap = {}; 
 let plansLoaded = false;
-
-// Courses loaded from the API, keyed by id (used by the Register modal)
 let coursesById = {};
 
+// ============================================================
+// LOAD WORKSPACE PLANS (DYNAMIC FOR ALL SPACES)
+// ============================================================
 async function loadWorkspacePlans() {
   try {
     const response = await fetch(`${BASE_API_URL}/api/workspaces/plans/`); 
     if (!response.ok) throw new Error(`API returned ${response.status}`);
-    const plans = await response.json();
-    plans.forEach(plan => {
-      workspacePlansMap[plan.name.toUpperCase()] = plan.id;
-      workspacePlansMap[plan.name] = plan.id;
+    const data = await response.json();
+    const plans = data.results || data;
+    
+    // Populate workspace map for bookings
+    plans.filter(p => (p.space || 'WORKSPACE') === 'WORKSPACE' && p.is_active).forEach(p => { 
+      workspacePlansMap[p.name.toUpperCase()] = p.id;
+      workspacePlansMap[p.name] = p.id;
     });
     plansLoaded = true;
+    
+    // Render plans for all spaces
+    renderSpacePlans(plans);
   } catch (error) {
     console.error("Error loading workspace plans:", error);
+    // Fallback for offline/development
     workspacePlansMap = { 'DAILY': 1, 'Daily': 1, 'WEEKLY': 2, 'Weekly': 2, 'MONTHLY': 3, 'Monthly': 3 };
     plansLoaded = true;
   }
 }
 
+function renderSpacePlans(plans) {
+  const spaces = [
+    { id: 'workspace-plans', space: 'WORKSPACE', isBookable: true },
+    { id: 'private-office-plans', space: 'PRIVATE_OFFICE', isBookable: false },
+    { id: 'conference-room-plans', space: 'CONFERENCE_ROOM', isBookable: false },
+    { id: 'showroom-plans', space: 'SHOWROOM', isBookable: false }
+  ];
+
+  spaces.forEach(({ id, space, isBookable }) => {
+    const container = document.getElementById(id);
+    if (!container) return;
+    
+    const spacePlans = plans.filter(p => p.space === space && p.is_active);
+    
+    if (spacePlans.length === 0) {
+      container.innerHTML = `<div class="planCard wide"><span class="planDesc">No plans available right now.</span></div>`;
+      return;
+    }
+
+    container.innerHTML = spacePlans.map((p, index) => {
+      const isPopular = p.name === 'WEEKLY' && space === 'WORKSPACE';
+      const popularClass = isPopular ? ' popular' : '';
+      const wideClass = !isBookable ? ' wide' : '';
+      
+      let featuresHtml = '';
+      if (isBookable) {
+        featuresHtml = `
+          <div class="planFeatures">
+            <span><i class="fas fa-check"></i><p>${p.duration_days === 1 ? 'Full-day access' : p.duration_days + ' consecutive days'}</p></span>
+            <span><i class="fas fa-check"></i><p>Wifi + power included</p></span>
+            <span><i class="fas fa-check"></i><p>Tag issued on arrival</p></span>
+          </div>`;
+      } else {
+        featuresHtml = `
+          <div class="planFeatures">
+            <span><i class="fas fa-check"></i><p>Interested in this space?</p></span>
+            <span><i class="fas fa-check"></i><p>We'll get back to you on availability</p></span>
+          </div>`;
+      }
+
+      const btnHtml = isBookable 
+        ? `<span class="selectBtn">Select Plan</span>` 
+        : `<span class="selectBtn enquiryBtn privateEnquiry-btn">Make Enquiry</span>`;
+
+      const perLabel = p.name === 'DAILY' ? 'day' : (p.name === 'WEEKLY' ? 'week' : 'month');
+      const nameDisplay = p.name.charAt(0) + p.name.slice(1).toLowerCase();
+
+      return `
+        <div class="planCard${wideClass}${popularClass} scroll-reveal" data-plan="${p.name}" data-plan-id="${p.id}" style="opacity:0; animation: anim-fade-up 0.5s ease forwards ${index * 0.1}s;">
+          <span class="planName">${nameDisplay}</span>
+          <span class="planDesc">${p.description || (p.duration_days + ' days access')}</span>
+          <span class="planPrice"><p>₦${p.price}</p><p>/${perLabel}</p></span>
+          ${btnHtml}
+          ${featuresHtml}
+        </div>
+      `;
+    }).join('');
+  });
+}
+
 // ============================================================
-// COURSE CONTACT CHOICE POPUP (WhatsApp / Gmail) - course cards only
+// COURSE CONTACT CHOICE POPUP
 // ============================================================
 (function setupCourseContactChoicePopup() {
   const overlay = document.createElement("div");
@@ -325,7 +365,7 @@ async function loadWorkspacePlans() {
 })();
 
 // ============================================================
-// COURSE REGISTER MODAL (registration, referral code, payment option)
+// COURSE REGISTER MODAL
 // ============================================================
 (function setupCourseRegisterModal() {
   const overlay = document.createElement("div");
@@ -433,15 +473,14 @@ async function loadWorkspacePlans() {
 
   const state = {
     course: null,
-    validation: null,      // last successful referral validation response
-    appliedCode: "",       // code the validation belongs to
-    lastCheckedCode: "",   // last code sent to the server (avoids repeat checks on blur)
-    validating: null,      // promise of an in-flight validation
+    validation: null,
+    appliedCode: "",
+    lastCheckedCode: "",
+    validating: null,
     submitting: false,
     redirecting: false
   };
 
-  // ---------- helpers ----------
   function toText(value) {
     if (Array.isArray(value)) return value.map(toText).join(" ");
     if (value && typeof value === "object") return Object.values(value).map(toText).join(" ");
@@ -472,7 +511,6 @@ async function loadWorkspacePlans() {
     return checked ? checked.value : "";
   }
 
-  // ---------- errors ----------
   function clearErrors() {
     els.form.querySelectorAll(".reg-error").forEach((el) => { el.textContent = ""; });
     els.form.querySelectorAll(".form-input.has-error").forEach((el) => el.classList.remove("has-error"));
@@ -494,7 +532,6 @@ async function loadWorkspacePlans() {
     els.banner.hidden = false;
   }
 
-  // ---------- price summary ----------
   function summaryRow(label, value, extraClass) {
     return `<div class="reg-summary-row${extraClass ? " " + extraClass : ""}"><span>${label}</span><span>${value}</span></div>`;
   }
@@ -508,7 +545,6 @@ async function loadWorkspacePlans() {
       return;
     }
 
-    // No price set yet: show nothing (the Make Enquiry button already covers pricing questions)
     if (!base) {
       els.summary.innerHTML = "";
       return;
@@ -527,13 +563,11 @@ async function loadWorkspacePlans() {
     els.summary.innerHTML = summaryRow("Course fee", formatNaira(base), "total");
   }
 
-  // ---------- payment option UI ----------
   function syncPaymentUI() {
     const value = getSelectedPayment();
     els.payNowCard.classList.toggle("selected", value === "pay_now");
     els.payLaterCard.classList.toggle("selected", value === "pay_later");
 
-    // The choice drives the info line and the submit button
     els.payInfo.textContent = value === "pay_later" ? PAY_LATER_INFO : PAY_NOW_INFO;
     els.payInfo.classList.remove("notice");
     els.submit.classList.toggle("is-pay-now", value === "pay_now");
@@ -542,7 +576,6 @@ async function loadWorkspacePlans() {
       : '<i class="fas fa-lock" aria-hidden="true"></i>Continue to payment';
   }
 
-  // ---------- referral code ----------
   function setReferralMessage(text, type) {
     els.referralMsg.textContent = text || "";
     els.referralMsg.className = "reg-referral-msg" + (type ? " " + type : "");
@@ -614,8 +647,6 @@ async function loadWorkspacePlans() {
     }
   }
 
-  // Returns a promise resolving to true when the code is valid (or empty), false otherwise.
-  // force = true re-checks the same code (used by the Apply button and on submit).
   function applyReferral(force) {
     const code = els.referral.value.trim().toUpperCase();
 
@@ -638,7 +669,6 @@ async function loadWorkspacePlans() {
     return state.validating;
   }
 
-  // ---------- open / close ----------
   function resetModal() {
     els.form.reset();
     clearErrors();
@@ -665,7 +695,6 @@ async function loadWorkspacePlans() {
     const priced = parsePrice(course.price) > 0;
     payNowInput.disabled = !priced;
     els.payNowCard.classList.toggle("is-disabled", !priced);
-    // Pay now switches on automatically once the course has a price; until then it shows a "Soon" tag
     els.payNowTag.hidden = priced;
     if (!priced) payLaterInput.checked = true;
 
@@ -688,7 +717,6 @@ async function loadWorkspacePlans() {
     if (e.key === "Escape" && overlay.classList.contains("active")) window.closeRegisterModal();
   });
 
-  // ---------- events: payment option ----------
   els.form.querySelectorAll('input[name="payment_option"]').forEach((input) => {
     input.addEventListener("change", () => {
       syncPaymentUI();
@@ -697,7 +725,6 @@ async function loadWorkspacePlans() {
     });
   });
 
-  // Tapping the greyed-out "Pay now" explains why it can't be chosen yet
   els.payNowCard.addEventListener("click", () => {
     if (!payNowInput.disabled) return;
     els.payInfo.textContent = PAY_SOON_INFO;
@@ -705,7 +732,6 @@ async function loadWorkspacePlans() {
   });
   els.payLaterCard.addEventListener("click", () => syncPaymentUI());
 
-  // ---------- events: clear field errors while typing ----------
   [els.fullName, els.email, els.phone].forEach((input) => {
     input.addEventListener("input", () => {
       input.classList.remove("has-error");
@@ -714,7 +740,6 @@ async function loadWorkspacePlans() {
     });
   });
 
-  // ---------- events: referral code (no validation on every keystroke) ----------
   els.referral.addEventListener("input", () => {
     const current = els.referral.value.trim().toUpperCase();
     els.referral.classList.remove("has-error");
@@ -751,7 +776,6 @@ async function loadWorkspacePlans() {
     applyReferral(true);
   });
 
-  // ---------- validation ----------
   function validateForm() {
     clearErrors();
     const errors = {};
@@ -793,7 +817,6 @@ async function loadWorkspacePlans() {
     };
   }
 
-  // ---------- submit ----------
   function setSubmitting(isSubmitting, label) {
     state.submitting = isSubmitting;
     els.submit.disabled = isSubmitting;
@@ -875,7 +898,6 @@ async function loadWorkspacePlans() {
     setSubmitting(true, "Processing...");
 
     try {
-      // Make sure any entered referral code has been checked before submitting
       if (values.referral_code) {
         const codeOk = (state.validation && state.appliedCode === values.referral_code)
           ? true
@@ -886,7 +908,6 @@ async function loadWorkspacePlans() {
         }
       }
 
-      // The price is never sent. The backend calculates it from the course and code.
       const payload = {
         course_id: values.course_id,
         full_name: values.full_name,
@@ -935,7 +956,6 @@ async function loadWorkspacePlans() {
     }
   });
 
-  // ---------- Register button on course cards (event delegation) ----------
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".course-register-btn");
     if (!btn) return;
@@ -1082,51 +1102,43 @@ if (mobileMenu) {
 }
 
 // ============================================================
-// SCROLL-TRIGGERED SEQUENTIAL ANIMATIONS (NO NAVBAR)
+// SCROLL-TRIGGERED SEQUENTIAL ANIMATIONS
 // ============================================================
 function setupScrollReveal() {
   const observerOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
-  const animations = ['anim-fade-up', 'anim-scale-pop', 'anim-fade-left', 'anim-fade-right'];
   
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const el = entry.target;
-        // Prevent re-animating if already triggered
         if (el.classList.contains('anim-triggered')) return;
         el.classList.add('anim-triggered');
 
         let animClass = 'anim-fade-up';
         let delay = 0;
 
-        // 1. Hero Section (Blur in)
         if (el.classList.contains('hero')) {
           animClass = 'anim-blur-in';
           delay = 200;
         } 
-        // 2. Tab Options Container
         else if (el.classList.contains('options')) {
           animClass = 'anim-fade-up';
           delay = 300;
         } 
-        // 3. Footer Columns (Sequential Stagger)
         else if (el.parentElement && el.parentElement.classList.contains('footerTop')) {
           const siblings = Array.from(el.parentElement.children);
           const index = siblings.indexOf(el);
-          delay = index * 150; // 150ms stagger per column
+          delay = index * 150;
         } 
-        // 4. Copyright
         else if (el.classList.contains('copyright')) {
           delay = 600;
         } 
-        // 5. Subscribe Box
         else if (el.classList.contains('subscribeBox')) {
           animClass = 'anim-scale-pop';
           delay = 100;
         }
 
-        // Apply animation
-        el.style.opacity = '0'; // Ensure it starts hidden to prevent FOUC
+        el.style.opacity = '0';
         el.classList.add(animClass);
         el.style.animationDelay = `${delay}ms`;
         
@@ -1135,7 +1147,6 @@ function setupScrollReveal() {
     });
   }, observerOptions);
 
-  // Targets for scroll animation (EXPLICITLY EXCLUDING NAVBAR)
   const targets = document.querySelectorAll(`
     .hero, 
     .options, 
@@ -1167,11 +1178,9 @@ function updateOptionButtonState(panelId) {
   });
 }
 
-// Sequential animations when switching tabs
 function revealPanelContents(panelId, panel) {
   if (!panel) return;
   
-  // Reset animations for the new panel to allow re-triggering
   const animatedElements = panel.querySelectorAll('.planCard, .courseCard, .options2-title, .options2-desc, .options2 > span');
   animatedElements.forEach(el => {
     el.style.opacity = '0';
@@ -1192,15 +1201,13 @@ function revealPanelContents(panelId, panel) {
         if (title) { title.style.opacity = '0'; title.classList.add('anim-fade-up'); title.style.animationDelay = '0ms'; }
         if (desc) { desc.style.opacity = '0'; desc.classList.add('anim-fade-up'); desc.style.animationDelay = '100ms'; }
 
-        // Sequential mixed animations for cards
         const cards = panel.querySelectorAll(".planCard, .courseCard");
         const cardAnimations = ['anim-fade-up', 'anim-scale-pop', 'anim-fade-right', 'anim-fade-left'];
         cards.forEach((card, index) => {
           card.style.opacity = '0';
-          // Deterministic "random" mix so it looks organic but not chaotic
           const randomAnim = cardAnimations[(index * 7 + 3) % cardAnimations.length]; 
           card.classList.add(randomAnim);
-          card.style.animationDelay = `${200 + (index * 120)}ms`; // 120ms stagger
+          card.style.animationDelay = `${200 + (index * 120)}ms`;
         });
       }
     });
@@ -1230,33 +1237,6 @@ function switchToPanel(panelId) {
   setTimeout(() => revealPanelContents(panelId, targetPanel), 100);
 }
 
-// Sequential animations for the default loaded Workspace panel
-function initWorkspaceAnimations() {
-  const workspacePanel = panels.workspace;
-  if (!workspacePanel) return;
-  
-  // Reset
-  workspacePanel.querySelectorAll('.planCard, .options2-title, .options2-desc').forEach(el => {
-    el.style.opacity = '0';
-    el.classList.remove('anim-fade-up', 'anim-scale-pop', 'anim-fade-left', 'anim-fade-right', 'anim-triggered');
-  });
-
-  const title = workspacePanel.querySelector(".options2-title");
-  const desc = workspacePanel.querySelector(".options2-desc");
-  const planCards = workspacePanel.querySelectorAll(".planCard");
-  const cardAnimations = ['anim-fade-up', 'anim-scale-pop', 'anim-fade-right', 'anim-fade-left'];
-
-  if (title) { title.style.opacity = '0'; title.classList.add('anim-fade-up'); title.style.animationDelay = '0ms'; }
-  if (desc) { desc.style.opacity = '0'; desc.classList.add('anim-fade-up'); desc.style.animationDelay = '100ms'; }
-
-  planCards.forEach((card, index) => {
-    card.style.opacity = '0';
-    const randomAnim = cardAnimations[(index * 7 + 3) % cardAnimations.length];
-    card.classList.add(randomAnim);
-    card.style.animationDelay = `${200 + (index * 120)}ms`;
-  });
-}
-
 optionBtns.forEach((btn) => {
   btn.addEventListener("click", function () {
     const panelId = this.dataset.panel;
@@ -1264,29 +1244,6 @@ optionBtns.forEach((btn) => {
     switchToPanel(panelId);
     history.pushState(null, "", `#${panelId}`);
   });
-});
-
-// Always defaults to "workspace" unless a hash is in the URL
-document.addEventListener("DOMContentLoaded", function () {
-  loadWorkspacePlans();
-  loadCourses(); 
-  
-  const hashTarget = window.location.hash.replace("#", "");
-  let initialPanel = "workspace"; 
-  
-  if (hashTarget && panels[hashTarget]) { 
-    initialPanel = hashTarget; 
-  }
-  
-  switchToPanel(initialPanel);
-  
-  // Trigger scroll-based animations (NO NAVBAR)
-  setupScrollReveal();
-});
-
-window.addEventListener("hashchange", function () {
-  const hash = window.location.hash.replace("#", "");
-  if (hash && panels[hash]) switchToPanel(hash);
 });
 
 // ============================================================
@@ -1319,8 +1276,6 @@ if (counterElements.length > 0) {
 // 1. BOOKING MODAL SETUP (Workspace Plans)
 // ============================================================
 document.addEventListener("DOMContentLoaded", function () {
-  const planCards = document.querySelectorAll('.offer-panel[data-panel="workspace"] .planCard');
-  const selectBtns = document.querySelectorAll('.offer-panel[data-panel="workspace"] .selectBtn');
   const bookingForm = document.getElementById("bookingForm");
   
   if (bookingForm) {
@@ -1363,7 +1318,7 @@ document.addEventListener("DOMContentLoaded", function () {
     window.closeBookingModal = () => {
       overlay.classList.remove("active");
       document.body.style.overflow = "";
-      planCards.forEach(card => card.classList.remove("active", "popular"));
+      document.querySelectorAll('.offer-panel[data-panel="workspace"] .planCard').forEach(c => c.classList.remove("active", "popular"));
       if (planSelect) planSelect.value = "";
     };
 
@@ -1388,29 +1343,15 @@ document.addEventListener("DOMContentLoaded", function () {
     document.head.appendChild(style);
   }
 
-  function setActivePlan(card) {
-    if (!card || !card.closest('.offer-panel[data-panel="workspace"]')) return;
-    planCards.forEach((planCard) => planCard.classList.remove("active", "popular"));
-    card.classList.add("active");
-  }
-
-  selectBtns.forEach((btn) => {
-    btn.addEventListener("click", function (e) {
-      e.preventDefault(); e.stopPropagation();
-      const planCard = this.closest(".planCard");
-      if (!planCard) return;
-      setActivePlan(planCard);
+  // Dynamic Event Delegation for Workspace Plan Selection
+  document.addEventListener("click", function(e) {
+    const planCard = e.target.closest('.offer-panel[data-panel="workspace"] .planCard');
+    if (planCard) {
+      document.querySelectorAll('.offer-panel[data-panel="workspace"] .planCard').forEach(c => c.classList.remove("active", "popular"));
+      planCard.classList.add("active");
       if (window.openBookingModal) window.openBookingModal(planCard.dataset.plan);
-    });
-  });
-
-  planCards.forEach((card) => {
-    card.addEventListener("click", function (e) {
-      if (e.target.closest(".selectBtn")) return;
-      setActivePlan(card);
-      if (window.openBookingModal) window.openBookingModal(card.dataset.plan);
-    });
-  });
+    }
+  }, true);
 });
 
 // ============================================================
@@ -1524,20 +1465,19 @@ document.addEventListener("DOMContentLoaded", function () {
   enquiryOverlay.querySelector(".modal-close-btn").addEventListener("click", window.closeEnquiryModal);
   enquiryOverlay.addEventListener("click", (e) => { if (e.target === enquiryOverlay) window.closeEnquiryModal(); });
   document.getElementById("enquiryForm").addEventListener("submit", handleEnquirySubmit);
-});
 
-// ============================================================
-// 3. ATTACH ENQUIRY BUTTON LISTENERS
-// ============================================================
-document.querySelectorAll(".privateEnquiry-btn").forEach((btn) => {
-  btn.addEventListener("click", function (e) {
-    e.preventDefault();
-    const card = this.closest(".planCard");
-    const planName = card?.dataset.plan || "Space";
-    const serviceTypeMap = { 'PrivateOffice': 'PRIVATE_SPACE', 'ConferenceRoom': 'CONFERENCE_ROOM', 'Showroom': 'PODCAST' };
-    const serviceType = serviceTypeMap[planName] || 'GENERAL';
-    if (window.openEnquiryModal) window.openEnquiryModal(serviceType, `Enquiry: ${planName}`, planName);
-  });
+  // Dynamic Event Delegation for Enquiry Buttons
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest(".privateEnquiry-btn");
+    if (btn) {
+      e.preventDefault();
+      const card = btn.closest(".planCard");
+      const planName = card?.dataset.plan || "Space";
+      const serviceTypeMap = { 'PrivateOffice': 'PRIVATE_SPACE', 'ConferenceRoom': 'CONFERENCE_ROOM', 'Showroom': 'PODCAST' };
+      const serviceType = serviceTypeMap[planName] || 'GENERAL';
+      if (window.openEnquiryModal) window.openEnquiryModal(serviceType, `Enquiry: ${planName}`, planName);
+    }
+  }, true);
 });
 
 // ============================================================
@@ -1570,7 +1510,7 @@ if (bookingForm) {
     const planId = workspacePlansMap[planName.toUpperCase()] || workspacePlansMap[planName];
     if (!planId) { 
       alert(`Plan "${planName}" not found. Please refresh the page.`); 
-      return; 
+      return;
     }
 
     if (submitBtn) { 
@@ -1579,7 +1519,6 @@ if (bookingForm) {
     }
 
     try {
-      // STEP 1: Create the booking in the database
       const bookingData = {
         workspace_plan: planId,
         customer_name: `${firstName} ${lastName}`,
@@ -1600,13 +1539,12 @@ if (bookingForm) {
       }
 
       const createdBooking = await bookingResponse.json();
-      const bookingReference = createdBooking.reference; // Auto-generated by backend
+      const bookingReference = createdBooking.reference;
 
       if (!bookingReference) {
         throw new Error("Booking created, but no reference was returned by the server.");
       }
 
-      // STEP 2: Initialize Paystack Payment
       if (submitBtn) {
         submitBtn.innerHTML = '<span class="spinner"></span> Redirecting to Payment...';
       }
@@ -1617,8 +1555,6 @@ if (bookingForm) {
         body: JSON.stringify({
           reference: bookingReference,
           email: email
-          // SECURITY: We intentionally DO NOT send 'amount' here. 
-          // The backend securely fetches the real price from the database.
         })
       });
 
@@ -1629,7 +1565,6 @@ if (bookingForm) {
 
       const paymentData = await paymentResponse.json();
 
-      // STEP 3: Redirect to Paystack Checkout
       if (paymentData.status === "success" && paymentData.authorization_url) {
         window.location.href = paymentData.authorization_url;
       } else {
@@ -1666,7 +1601,7 @@ document.querySelectorAll('.footer a[href^="#"]').forEach((link) => {
 });
 
 // ============================================================
-// NEWSLETTER SUBSCRIPTION (UPDATED: No Alerts, Non-Expanding UI)
+// NEWSLETTER SUBSCRIPTION
 // ============================================================
 function getCookie(name) {
   let cookieValue = null;
@@ -1772,10 +1707,8 @@ if (subscribeForm) {
   });
 }
 
-
 // ============================================================
-// COURSE "MAKE ENQUIRY" BUTTON -> always open the contact choice popup
-// (event delegation, so it works even if cards are re-rendered)
+// COURSE "MAKE ENQUIRY" BUTTON
 // ============================================================
 document.addEventListener("click", function (e) {
   const btn = e.target.closest(".courseCard:not(.disabled-course) .course-enquiry-btn");
@@ -1787,8 +1720,7 @@ document.addEventListener("click", function (e) {
   }
 }, true);
 
-
-// ===== OPEN PANEL FROM URL (?panel=courses etc.) =====
+// ===== OPEN PANEL FROM URL =====
 (function openPanelFromURL() {
   const panelName = new URLSearchParams(window.location.search).get("panel");
   if (!panelName) return;
@@ -1806,9 +1738,7 @@ document.addEventListener("click", function (e) {
 
   function run() {
     activate();
-    // Re-apply once more in case other code resets the tab right after load
     setTimeout(activate, 300);
-
     const section = document.querySelector(".offer");
     if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -1819,3 +1749,26 @@ document.addEventListener("click", function (e) {
     window.addEventListener("load", () => setTimeout(run, 0));
   }
 })();
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+document.addEventListener("DOMContentLoaded", function () {
+  loadWorkspacePlans();
+  loadCourses(); 
+  
+  const hashTarget = window.location.hash.replace("#", "");
+  let initialPanel = "workspace"; 
+  
+  if (hashTarget && panels[hashTarget]) { 
+    initialPanel = hashTarget; 
+  }
+  
+  switchToPanel(initialPanel);
+  setupScrollReveal();
+});
+
+window.addEventListener("hashchange", function () {
+  const hash = window.location.hash.replace("#", "");
+  if (hash && panels[hash]) switchToPanel(hash);
+});

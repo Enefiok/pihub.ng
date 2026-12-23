@@ -70,40 +70,8 @@
       <div class="options2 offer-panel active" data-panel="workspace">
         <span class="options2-title scroll-reveal">Workspace Plan</span>
         <span class="options2-desc scroll-reveal">Flexible workspace Plans designed to fit your schedule, needs and budget.</span>
-        <div class="options3">
-          <div class="planCard scroll-reveal" data-plan="Daily">
-            <span class="planName">Daily</span>
-            <span class="planDesc">24 Hr Access</span>
-            <span class="planPrice"><p><span class="currency-symbol">₦</span><span class="counter-number" data-target="3000">0</span></p><p>/day</p></span>
-            <span class="selectBtn">Select Plan</span>
-            <div class="planFeatures">
-              <span><i class="fas fa-check"></i><p>Full-day access</p></span>
-              <span><i class="fas fa-check"></i><p>Wifi + power included</p></span>
-              <span><i class="fas fa-check"></i><p>Tag issued on arrival</p></span>
-            </div>
-          </div>
-          <div class="planCard popular scroll-reveal" data-plan="Weekly">
-            <span class="planNameRow"><span class="planName">Weekly</span><span class="popularBadge">Popular</span></span>
-            <span class="planDesc">7 days Access</span>
-            <span class="planPrice"><p><span class="currency-symbol">₦</span><span class="counter-number" data-target="18000    ">0</span></p><p>/week</p></span>
-            <span class="selectBtn">Select Plan</span>
-            <div class="planFeatures">
-              <span><i class="fas fa-check"></i><p>7 Consecutive days</p></span>
-              <span><i class="fas fa-check"></i><p>Wifi + power included</p></span>
-              <span><i class="fas fa-check"></i><p>Reusable tag for the week</p></span>
-            </div>
-          </div>
-          <div class="planCard scroll-reveal" data-plan="Monthly">
-            <span class="planName">Monthly</span>
-            <span class="planDesc">30 days Access</span>
-            <span class="planPrice"><p><span class="currency-symbol">₦</span><span class="counter-number" data-target="72000">0</span></p><p>/Month</p></span>
-            <span class="selectBtn">Select Plan</span>
-            <div class="planFeatures">
-              <span><i class="fas fa-check"></i><p>30 Consecutive days</p></span>
-              <span><i class="fas fa-check"></i><p>Wifi + power included</p></span>
-              <span><i class="fas fa-check"></i><p>Tag issued on arrival</p></span>
-            </div>
-          </div>
+        <div class="options3" id="workspace-plans">
+          <!-- Plans injected dynamically by offer.js -->
         </div>
 
         <form class="bookingForm" id="bookingForm">
@@ -127,16 +95,8 @@
         <span>Private Office</span>
         <span>A dedicated space designed for focus and productivity</span>
         <span class="options2-desc">Our private offices are quiet, fully enclosed rooms where you can have some time to yourself away from the open floor. Reach out to us to check availability and pricing.</span>
-        <div class="options3">
-          <div class="planCard wide" data-plan="PrivateOffice">
-            <span class="planName">Daily</span><span class="planDesc">24 hour access</span>
-            <span class="planPrice"><p>₦5,000</p><p>/day</p></span>
-            <span class="selectBtn enquiryBtn privateEnquiry-btn">Make Enquiry</span>
-            <div class="planFeatures">
-              <span><i class="fas fa-check"></i><p>Interested in this space?</p></span>
-              <span><i class="fas fa-check"></i><p>We'll get back to you on availability and pricing</p></span>
-            </div>
-          </div>
+        <div class="options3" id="private-office-plans">
+          <!-- Plans injected dynamically by offer.js -->
         </div>
       </div>
 
@@ -145,16 +105,8 @@
         <span>Conference Room</span>
         <span>A professional space for ideas, meetings and collaboration.</span>
         <span class="options2-desc">A professional space for meetings, presentations and team collaboration. Designed to help you connect, discuss and make decisions effectively. Reach out to us to check availability and pricing.</span>
-        <div class="options3">
-          <div class="planCard wide scroll-reveal" data-plan="ConferenceRoom">
-            <span class="planName">Daily</span><span class="planDesc">Daily access</span>
-            <span class="planPrice"><p>₦50,000</p><p>/day</p></span>
-            <span class="selectBtn enquiryBtn privateEnquiry-btn">Make Enquiry</span>
-            <div class="planFeatures">
-              <span><i class="fas fa-check"></i><p>Interested in this space?</p></span>
-              <span><i class="fas fa-check"></i><p>We'll get back to you on availability and pricing</p></span>
-            </div>
-          </div>
+        <div class="options3" id="conference-room-plans">
+          <!-- Plans injected dynamically by offer.js -->
         </div>
       </div>
 
@@ -163,16 +115,8 @@
         <span>Showroom</span>
         <span>A modern space for podcasts, content and creativity.</span>
         <span class="options2-desc">A modern space for podcast, content creation, interviews and showcases. Bring your ideas to life in a professional setting. Reach out to us to check availability and pricing.</span>
-        <div class="options3">
-          <div class="planCard wide" data-plan="Showroom">
-            <span class="planName">Daily</span><span class="planDesc">Daily access</span>
-            <span class="planPrice"><p>₦5,000</p><p>/day</p></span>
-            <span class="selectBtn enquiryBtn privateEnquiry-btn">Make Enquiry</span>
-            <div class="planFeatures">
-              <span><i class="fas fa-check"></i><p>Interested in this space?</p></span>
-              <span><i class="fas fa-check"></i><p>We'll get back to you on availability and pricing</p></span>
-            </div>
-          </div>
+        <div class="options3" id="showroom-plans">
+          <!-- Plans injected dynamically by offer.js -->
         </div>
       </div>
 
@@ -181,8 +125,7 @@
         <span class="options2-title">Courses</span>
         <span class="options2-desc">Flexible learning programs designed to help you build practical, in-demand skills.</span>
         <div class="options3" id="courses-container">
-          <!-- Courses (with Make Enquiry and Register buttons) are loaded dynamically from the API in offer.js.
-               The registration modal is also built and appended to the body by offer.js, so no markup is needed here. -->
+          <!-- Courses loaded dynamically from the API in offer.js -->
         </div>
       </div>
     </section>
@@ -239,6 +182,6 @@
     <!-- SCRIPTS (config.js must load before offer.js; navigation.js before offer.js) -->
     <script src="script/config.js?v=2"></script>
     <script src="script/navigation.js?v=2"></script>
-    <script src="script/offer.js?v=5"></script>
+    <script src="script/offer.js?v=6"></script>
 </body>
 </html>
